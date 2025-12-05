@@ -42,10 +42,8 @@ def add_vslam(args: lu.ArgumentContainer) -> List[Action]:
     # Base frame: 
     # - camera0_link for single realsense,
     # - base_link for everything else (multi realsense)
-    if camera is NvbloxCamera.realsense:
-        base_frame = 'camera0_link'
-    else:
-        base_frame = 'base_link'
+
+    base_frame = 'base_footprint'
 
     actions.append(lu.log_info(f'Starting cuVSLAM with base_frame: {base_frame}'))
 
@@ -114,12 +112,12 @@ def generate_launch_description() -> LaunchDescription:
     args.add_arg('camera')
     args.add_arg(
         'enable_ground_constraint_in_odometry',
-        'False',
+        'True', #Default is false
         description='Whether to constraint robot movement to a 2d plane (e.g. for AMRs).',
         cli=True)
     args.add_arg(
         'enable_imu_fusion',
-        'False',
+        'True',
         description='Whether to use imu data in visual slam.',
         cli=True)
     args.add_arg('container_name', NVBLOX_CONTAINER_NAME)
