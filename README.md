@@ -2,7 +2,9 @@
 
 Nvblox ROS 2 integration for local 3D scene reconstruction and mapping by @Alvin0523 for HTX.
 
-This is implemented on Isaac ROS 3.2 (Humble) - Ubuntu 22.04. To setup on jetson follow the guide on Nvidia Isaac Ros documentation do setup the jetson and sensors needed. Nvblox package is inclusive of vslam package in isaac ros, please setup isaac ros first before setting up nvblox. Make sure to install both vslam and nvblox quickstart assests before starting. Becasue the current nvblox is implemented on a AMR (Ground based, assuming flat) the "enable_ground_constraint_in_odometry" is set to true for better stability of odometry of vslam.
+This is implemented on Isaac ROS 3.2 (Humble) - Ubuntu 22.04. To setup on jetson follow the guide on Nvidia Isaac Ros documentation do setup the jetson and sensors needed. 
+
+Nvblox package is inclusive of vslam package in isaac ros, please setup isaac ros first before setting up nvblox. Follow the quickstart guide to setup the nvblox, but when asked to clone nvblox repo please clone this github repo instead. Make sure to install both vslam and nvblox quickstart assests before starting. The current nvblox is implemented on a AMR (Ground based, assuming flat) the "enable_ground_constraint_in_odometry" is set to true for better stability of odometry of vslam.
 
 For overall operation guide please refer to robot_ws's README.md
 
